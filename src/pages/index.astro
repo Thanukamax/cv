@@ -1,0 +1,216 @@
+---
+import '../styles/global.css';
+import {
+  profile, skills, experience, projects, gamesLine, education, certifications, type Entry,
+} from '../data/cv';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pdfHref = `${base}/Thanuka_Sehasna_Perera_CV.pdf`;
+const [first, ...rest] = profile.name.split(' ');
+const surname = rest.pop() ?? '';
+const middle = rest.join(' ');
+
+const sections = [
+  { num: '01', label: 'Summary' },
+  { num: '02', label: 'Skills' },
+  { num: '03', label: 'Experience' },
+  { num: '04', label: 'Projects' },
+  { num: '05', label: 'Education' },
+];
+
+function renderEntry(e: Entry) { return e; }
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{profile.name} — CV</title>
+    <meta name="description" content={`${profile.name} — ${profile.role}. ${profile.summary.slice(0, 130)}`} />
+    <meta name="author" content={profile.name} />
+    <meta property="og:title" content={`${profile.name} — CV`} />
+    <meta property="og:description" content={profile.role} />
+    <meta property="og:type" content="profile" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- no-flash theme boot -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('cv-theme');
+          const sys = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = saved || sys;
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- ============ top bar ============ -->
+    <header class="topbar no-print">
+      <div class="wrap topbar-inner">
+        <span class="brand"><b>TSP</b> · curriculum vitae</span>
+        <nav class="actions">
+          <a class="btn" href={pdfHref} download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            PDF
+          </a>
+          <a class="btn btn-icon" href="https://github.com/Thanukamax" aria-label="GitHub" rel="me">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-1.8c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 5 18 5.3 18 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+          </a>
+          <button class="btn btn-icon" id="theme-toggle" aria-label="Toggle colour theme">
+            <svg id="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- ============ hero ============ -->
+      <section class="hero">
+        <h1 class="reveal">{first}{middle ? ` ${middle} ` : ' '}<span class="sur">{surname}</span></h1>
+        <p class="role reveal">{profile.role}</p>
+        <p class="summary reveal">{profile.summary}</p>
+        <div class="meta-row reveal">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <span class="dot">·</span>
+          <span>{profile.phone}</span>
+          <span class="dot">·</span>
+          <span>{profile.location}</span>
+          {profile.links.map((l) => (<><span class="dot">·</span><a href={l.href}>{l.text}</a></>))}
+        </div>
+      </section>
+
+      <!-- ============ summary kicker only (content is in hero) ============ -->
+
+      <!-- ============ skills ============ -->
+      <section class="section">
+        <div class="section-grid">
+          <div class="kicker"><span class="num">02</span>Skills</div>
+          <div class="section-body">
+            {skills.map((s) => (
+              <div class="skill-row reveal">
+                <div class="skill-label">{s.label}</div>
+                <div class="skill-items">{s.items}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ experience ============ -->
+      <section class="section">
+        <div class="section-grid">
+          <div class="kicker"><span class="num">03</span>Experience</div>
+          <div class="section-body">
+            {experience.map((e) => (
+              <article class="reveal">
+                <div class="entry-head">
+                  <h3 class="entry-title">{e.title}</h3>
+                  {e.meta && <span class="entry-meta">{e.meta}</span>}
+                </div>
+                {e.org && (
+                  <p class="entry-org">{e.orgHref ? <a href={e.orgHref}>{e.org}</a> : e.org}</p>
+                )}
+                {e.context && <p class="entry-context">{e.context}</p>}
+                <ul class="bullets">{e.bullets.map((b) => <li>{b}</li>)}</ul>
+                {e.links && (
+                  <div class="inline-links">{e.links.map((l) => <a href={l.href}>{l.label}</a>)}</div>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ projects ============ -->
+      <section class="section">
+        <div class="section-grid">
+          <div class="kicker"><span class="num">04</span>Projects</div>
+          <div class="section-body">
+            {projects.map((e) => (
+              <article class="reveal">
+                <div class="entry-head">
+                  <h3 class="entry-title">{e.title}</h3>
+                  {e.links && (
+                    <span class="entry-meta">{e.links.map((l, i) => (<>{i > 0 ? ' · ' : ''}<a href={l.href}>{l.label}</a></>))}</span>
+                  )}
+                </div>
+                {e.stack && <p class="stack">{e.stack}</p>}
+                <ul class="bullets">{e.bullets.map((b) => <li>{b}</li>)}</ul>
+              </article>
+            ))}
+            <article class="reveal games">
+              <h3 class="entry-title">{gamesLine.label}</h3>
+              <ul class="bullets">
+                {gamesLine.items.map((g) => <li><a href={g.href}>{g.text}</a></li>)}
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ education ============ -->
+      <section class="section">
+        <div class="section-grid">
+          <div class="kicker"><span class="num">05</span>Education</div>
+          <div class="section-body">
+            {education.map((ed) => (
+              <div class="reveal" style="margin-top:14px">
+                <div class="compact-row">
+                  <span class="compact-title">{ed.title}</span>
+                  <span class="entry-meta">{ed.meta}</span>
+                </div>
+                {ed.detail && <p class="compact-detail">{ed.detail}</p>}
+              </div>
+            ))}
+            <div class="reveal" style="margin-top:20px">
+              <div class="skill-label" style="margin-bottom:6px">Certifications</div>
+              <p class="prose">{certifications}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <span>Built with Astro · <a href={pdfHref} download class="no-print">download PDF</a></span>
+    </footer>
+
+    <!-- ============ scripts ============ -->
+    <script is:inline>
+      // theme toggle
+      const tgl = document.getElementById('theme-toggle');
+      tgl?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('cv-theme', next); } catch (_) {}
+      });
+
+      // reveal on scroll (reduced-motion safe — CSS no-ops the transition)
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const els = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('in'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              el.style.transitionDelay = Math.min(i * 35, 140) + 'ms';
+              el.classList.add('in');
+              io.unobserve(el);
+            }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>
