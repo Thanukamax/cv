@@ -53,7 +53,7 @@ export const experience: Entry[] = [
     ],
   },
   {
-    title: 'Growth & Content Associate',
+    title: 'Co-Founder',
     org: 'BitByBit (bbyb.dev)',
     orgHref: 'https://bbyb.dev',
     context: 'AI-native OS startup · Meta / Shopify Partner',
